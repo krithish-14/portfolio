@@ -5,7 +5,7 @@
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isTouch = window.matchMedia("(pointer: coarse)").matches;
-  if (reduced || isTouch) {
+  if (reduced) {
     canvas.remove();
     return;
   }
@@ -140,7 +140,7 @@
   const radii = [1, 0.86, 0.7, 0.54, 0.4, 0.28];
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, isTouch ? 1.25 : 1.5);
     const w = hero.clientWidth;
     const h = hero.clientHeight;
     canvas.width = Math.max(1, Math.floor(w * dpr));
@@ -167,7 +167,9 @@
 
   function targetRadius() {
     if (!mouse.inside) return 0;
-    return 132 + mouse.hover * 62;
+    const span = Math.min(canvas.width, canvas.height);
+    const base = isTouch ? Math.max(78, span * 0.2) : 132;
+    return base + mouse.hover * (isTouch ? 28 : 62);
   }
 
   function settled() {
@@ -233,47 +235,57 @@
     raf = 0;
   }
 
-  window.addEventListener(
-    "pointermove",
-    (e) => {
-      const p = localPoint(e);
-      const wasSeeded = seeded;
-      if (p.inside && !seeded) {
-        for (let i = 0; i < COUNT; i++) {
-          balls[i].x = p.x;
-          balls[i].y = p.y;
-        }
-        seeded = true;
+  function applyPointer(e, forceInside) {
+    const p = localPoint(e);
+    const inside = forceInside == null ? p.inside : forceInside && p.inside;
+    const wasSeeded = seeded;
+    if (inside && !seeded) {
+      for (let i = 0; i < COUNT; i++) {
+        balls[i].x = p.x;
+        balls[i].y = p.y;
       }
-      vx = wasSeeded ? p.x - mouse.x : 0;
-      vy = wasSeeded ? p.y - mouse.y : 0;
-      mouse.x = p.x;
-      mouse.y = p.y;
-      mouse.inside = p.inside;
-      lastMove = performance.now();
-      document.body.classList.toggle("is-liquid", p.inside);
-      if (p.inside) {
-        visible = true;
-        const node = e.target && e.target.nodeType === 1 ? e.target : document.elementFromPoint(e.clientX, e.clientY);
-        mouse.hoverT = node && node.closest && node.closest("a, button, input, textarea, [data-open], [data-preview]") ? 1 : 0;
-      } else {
-        mouse.hoverT = 0;
-      }
-      integrate();
-      paint();
-      if (p.inside || balls.some((b) => b.r > 0.4)) play();
-    },
-    { passive: true }
-  );
+      seeded = true;
+    }
+    vx = wasSeeded ? p.x - mouse.x : 0;
+    vy = wasSeeded ? p.y - mouse.y : 0;
+    mouse.x = p.x;
+    mouse.y = p.y;
+    mouse.inside = inside;
+    lastMove = performance.now();
+    document.body.classList.toggle("is-liquid", inside);
+    if (inside) {
+      visible = true;
+      const node = e.target && e.target.nodeType === 1 ? e.target : document.elementFromPoint(e.clientX, e.clientY);
+      mouse.hoverT = node && node.closest && node.closest("a, button, input, textarea, [data-open], [data-preview]") ? 1 : 0;
+    } else {
+      mouse.hoverT = 0;
+    }
+    integrate();
+    paint();
+    if (inside || balls.some((b) => b.r > 0.4)) play();
+  }
 
-  window.addEventListener("pointerleave", () => {
+  function releasePointer() {
     mouse.inside = false;
     mouse.hoverT = 0;
     vx = 0;
     vy = 0;
     document.body.classList.remove("is-liquid");
     if (visible) play();
-  });
+  }
+
+  window.addEventListener("pointerdown", (e) => applyPointer(e), { passive: true });
+  window.addEventListener("pointermove", (e) => applyPointer(e), { passive: true });
+  window.addEventListener(
+    "pointerup",
+    (e) => {
+      if (e.pointerType === "mouse") applyPointer(e);
+      else releasePointer();
+    },
+    { passive: true }
+  );
+  window.addEventListener("pointercancel", releasePointer, { passive: true });
+  window.addEventListener("pointerleave", releasePointer);
 
   const io = new IntersectionObserver(
     (entries) => {

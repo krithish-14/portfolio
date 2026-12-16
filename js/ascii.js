@@ -135,11 +135,7 @@
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function hoverOk() {
-      return (
-        !reduced &&
-        window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-        window.matchMedia("(min-width: 1024px)").matches
-      );
+      return !reduced;
     }
 
     const ctx = canvas.getContext("2d", { alpha: false });
@@ -419,8 +415,12 @@
     });
     ro.observe(root);
 
-    root.addEventListener("pointerenter", (e) => {
+    let lastBurst = 0;
+    function triggerBurst(e) {
       if (!hoverOk()) return;
+      const now = performance.now();
+      if (now - lastBurst < 420) return;
+      lastBurst = now;
       const box = canvas.getBoundingClientRect();
       state.pointer.x = e.clientX - box.left;
       state.pointer.y = e.clientY - box.top;
@@ -431,10 +431,16 @@
         drawParticles();
       }
       kick();
-    });
+    }
+
+    root.addEventListener("pointerenter", triggerBurst);
+    root.addEventListener("pointerdown", triggerBurst);
     root.addEventListener("pointerleave", () => {
       state.pointer.active = false;
       kick();
+    });
+    root.addEventListener("pointerup", () => {
+      state.pointer.active = false;
     });
     root.addEventListener("pointermove", (e) => {
       if (!hoverOk()) return;
