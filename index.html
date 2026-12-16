@@ -1,220 +1,287 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Krithish B.R — Web Developer Portfolio | RDR2 Dead Eye Style">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style/portfolio.css">
-    <link rel="icon" type="image/png" href="images/logo.png">
-    <title>Krithish.B.R — Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Krithish B. R. — Developer, DevOps Engineer and Data Analyst. Building digital experiences, scalable applications and data-driven products.">
+  <meta name="theme-color" content="#16120e">
+  <title>Krithish B. R. — Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&f[]=clash-grotesk@400,500,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css?v=ascii12">
 </head>
 <body>
-
-<!-- ══════ DEAD EYE OVERLAYS ══════ -->
-<canvas id="particle-canvas"></canvas>
-<div class="grain-overlay"></div>
-<div class="vignette-overlay"></div>
-
-<!-- ══════ HEADER / NAV ══════ -->
-<header id="header">
-    <div class="brand">
-        <span class="brand-icon">⬥</span>
-        <h1 class="name">Krithish.B.R</h1>
+  <div class="preloader" id="preloader" role="status" aria-live="polite">
+    <div class="preloader-inner">
+      <p class="preloader-name">Krithish B. R.</p>
+      <p class="preloader-count"><span id="preloader-count">0</span></p>
     </div>
-    <nav class="nav">
-        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-        <div class="dp" id="nav-menu">
-            <ul>
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skill">Skills</a></li>
-                <li><a href="#Project">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><i></i></div>
+
+  <header class="site-header" id="header">
+    <a class="brand" href="#intro">Krithish B. R.</a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="#intro" data-nav="intro">Intro</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#journey" data-nav="journey">Journey</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#services" data-nav="services">Services</a>
+      <a href="#contact" data-nav="contact">Contact</a>
     </nav>
-</header>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
+      <span></span>
+    </button>
+  </header>
 
-<!-- ══════ HOME ══════ -->
-<section id="home" class="section">
-    <div class="section-inner">
-        <h2 class="hero-title reveal">Hi, I'm <span class="accent">Krithish</span></h2>
-        <h3 class="hero-sub reveal">Web Developer</h3>
-        <p class="hero-desc reveal">
-            A User Interface and User Experience designer with a love for creating
-            designs that are accessible and easy to use for everyone.
+  <div class="menu-overlay" id="menu-overlay">
+    <nav aria-label="Mobile">
+      <ul>
+        <li><a href="#intro">Intro</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="menu-meta">
+      <span>Chennai, India</span>
+      <a href="mailto:krithish1445@gmail.com">krithish1445@gmail.com</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="intro">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-fallback" aria-hidden="true"></div>
+      <canvas id="liquid-cursor" aria-hidden="true"></canvas>
+      <div class="hero-top">
+        <p class="hero-kicker" id="hero-kicker">Developer / DevOps Engineer / Data Analyst</p>
+        <p class="hero-support" id="hero-support">Building digital experiences, developing scalable applications and exploring the intersection of technology, design and data.</p>
+      </div>
+      <div class="hero-center">
+        <h1 class="hero-name" id="hero-name" aria-label="KRITHISH.B.R">
+          <span class="line-mask"><span class="word">KRITHISH.B.R</span></span>
+        </h1>
+      </div>
+      <div class="hero-bottom">
+        <p class="hero-meta">
+          <span id="hero-location">Chennai, India</span><br>
+          <span id="hero-availability">Open to collaborations</span><br>
+          <a id="hero-email" href="mailto:krithish1445@gmail.com">krithish1445@gmail.com</a>
         </p>
-        <button class="btn-western reveal" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
-    </div>
-</section>
+        <a class="scroll-hint" href="#about"><span>(SCROLL)</span></a>
+      </div>
+    </section>
 
-<!-- ══════ ABOUT ══════ -->
-<section id="about" class="section">
-    <h2 class="section-title reveal">About</h2>
-    <div class="about-grid">
-        <div class="about-img reveal">
-            <img src="style/images/about.gif" alt="About animation">
+    <section class="section about" id="about">
+      <header class="section-head">
+        <span class="idx">/01</span>
+        <h2 class="section-title">About me</h2>
+      </header>
+      <p class="about-sub reveal-text" id="about-sub">A little about who I am.</p>
+      <div class="about-grid">
+        <div class="about-left">
+          <p class="kicker">Introduction</p>
+          <p class="lede" id="about-lead">I'm a technology enthusiast with a strong interest in software engineering, cloud technologies, and data-driven solutions. My experience spans frontend development, backend engineering, database management, DevOps practices, and analytics.</p>
         </div>
-        <div class="about-text reveal">
-            <p>
-                Hi! I'm Krithish — proficient in web development and programming languages
-                including HTML, CSS, Python, and Excel. Gained practical experience through
-                academic projects and internship. Eager to leverage skills and knowledge to
-                support data-driven decision-making and contribute to organizational success.
-            </p>
-            <p>
-                I stay ahead of emerging trends, mastering new tools and technologies to
-                elevate my work. Let's create something extraordinary together!
-            </p>
-            <a href="Krithish_BR.pdf" download="Krithish_BR.pdf" class="btn-western">Download CV</a>
+        <div class="about-right">
+          <div class="body-copy" id="about-body">
+            <p>With hands-on experience in building web applications and managing cloud-based infrastructure, I enjoy solving real-world problems through technology. I believe in writing efficient code, designing intuitive digital experiences, and building systems that are scalable, secure, and maintainable.</p>
+            <p>I'm constantly exploring emerging technologies, learning new tools, and refining my technical skills to stay ahead in an evolving digital landscape.</p>
+          </div>
         </div>
-    </div>
-</section>
-
-<!-- ══════ SKILLS ══════ -->
-<section id="skill" class="section">
-    <h2 class="section-title reveal">Skill Set</h2>
-    <div class="skills-content reveal">
-        <div class="skills-filter-container">
-            <button class="skill-tab active" data-category="web">Web Tech</button>
-            <button class="skill-tab" data-category="framework">Framework</button>
-            <button class="skill-tab" data-category="tools">Tools</button>
-            <button class="skill-tab" data-category="database">Database</button>
-            <button class="skill-tab" data-category="editors">Editors / IDE's</button>
+      </div>
+      <div class="about-facts">
+        <div class="about-fact">
+          <span class="meta-label">Current role</span>
+          <p id="about-role">DevOps Engineer, JOD Business Services</p>
         </div>
-        
-        <div class="chart-container">
-            <canvas id="skillsRadarChart"></canvas>
+        <div class="about-fact">
+          <span class="meta-label">Education</span>
+          <p id="about-edu">B.Tech, Computer Science and Business System — Rajalakshmi Engineering College, 2026</p>
         </div>
-    </div>
-</section>
+        <a class="btn" id="resume-link" href="Krithish_BR.pdf" download="Krithish_BR.pdf">
+          Download resume
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+      </div>
+    </section>
 
-<!-- ══════ PROJECTS ══════ -->
-<section id="Project" class="section">
-    <h2 class="section-title reveal">Projects</h2>
-    <div class="projects-grid">
+    <section class="section journey" id="journey">
+      <header class="section-head">
+        <span class="idx">/02</span>
+        <h2 class="section-title">My journey</h2>
+      </header>
+      <div class="timeline" id="experience-root"></div>
+    </section>
 
-        <div class="project-card reveal"
-             data-title="Chatbot"
-             data-desc="A conversational AI chatbot application built with modern web technologies. Features include natural language processing, real-time responses, and a clean user interface."
-             data-stack="HTML · CSS · JavaScript · Python · Django · TensorFlow · PyTorch"
-             data-status="Live"
-             data-url="https://github.com/krithish-14/Chatbot">
-            <div class="project-number">01</div>
-            <p class="project-name">Chatbot</p>
-            <p class="project-snippet">Conversational AI with real-time responses.</p>
-            <button class="btn-western btn-sm view-btn">View</button>
+    <section class="section work" id="work">
+      <header class="section-head section-head--compact">
+        <span class="idx">/03</span>
+        <h2 class="section-title">Selected work</h2>
+      </header>
+      <div class="work-intro">
+        <p class="lede">A selection of projects, experiments and digital experiences I've worked on.</p>
+      </div>
+      <div class="work-stage" id="work-stage">
+        <div class="work-track" id="projects-root"></div>
+        <div class="work-ui">
+          <button type="button" class="work-arrow" id="work-prev" aria-label="Previous project">Prev</button>
+          <p class="work-count" id="work-count">01 / 01</p>
+          <button type="button" class="work-arrow" id="work-next" aria-label="Next project">Next</button>
         </div>
-
-        <div class="project-card reveal"
-             data-title="Deepfake Detection"
-             data-desc="A web application for detecting deepfake media using machine learning algorithms. Provides instant analysis and visual results."
-             data-stack="HTML · CSS · JavaScript · Python · TensorFlow"
-             data-status="Live"
-             data-url="https://deeepfake.vercel.app/">
-            <div class="project-number">02</div>
-            <p class="project-name">Deepfake Detection</p>
-            <p class="project-snippet">AI-powered deepfake media detection tool.</p>
-            <button class="btn-western btn-sm view-btn">View</button>
+        <div class="site-peek" id="site-peek" hidden>
+          <div class="site-peek-page" id="site-peek-page">
+            <img id="site-peek-img" alt="Website preview">
+            <iframe id="site-peek-iframe" title="Live website preview" hidden></iframe>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <div class="project-card reveal"
-             data-title="Gateway — Investor CRM"
-             data-desc="A full-stack investor relations platform built with Django and Bootstrap. Features include investor onboarding, registry management, an AI-powered assistant, WhatsApp template broadcasting, patent & GST data verification, and a dark-mode-first responsive UI with global theme toggling."
-             data-stack="Django · Bootstrap · MS SQL · Docker · WhatsApp Cloud API · EmailJS"
-             data-status="Production"
-             data-url="https://github.com/krithish-14/Gateway">
-            <div class="project-number">03</div>
-            <p class="project-name">Gateway — Investor CRM</p>
-            <p class="project-snippet">Investor relations platform with AI assistant &amp; WhatsApp integration.</p>
-            <button class="btn-western btn-sm view-btn">View</button>
+    <section class="section services" id="services">
+      <header class="section-head">
+        <span class="idx">/04</span>
+        <h2 class="section-title">What I do</h2>
+      </header>
+      <p class="kicker" style="margin-bottom: 2rem;">Technology and capabilities.</p>
+      <div class="cap-layout">
+        <div class="cap-list" id="skills-root"></div>
+        <div class="cap-detail" id="skill-detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section profile" id="profile">
+      <header class="section-head">
+        <span class="idx">/05</span>
+        <h2 class="section-title">Behind the work</h2>
+      </header>
+      <div class="profile-grid">
+        <figure class="portrait ascii-portrait" id="ascii-portrait" data-ascii-portrait data-src="assets/images/headshot.jpg?v=mono1" aria-label="ASCII portrait of Krithish B. R.">
+          <canvas id="ascii-canvas" aria-hidden="true"></canvas>
+          <img id="portrait-img" class="ascii-source" src="assets/images/headshot.jpg?v=mono1" alt="Portrait of Krithish B. R." width="935" height="1024">
+        </figure>
+        <div>
+          <h3 class="profile-name">Krithish B. R.</h3>
+          <p class="profile-title">Developer / DevOps Engineer / Data Analyst</p>
+          <p class="body-copy" id="profile-bio">Motivated and detail-oriented aspiring Web Developer and Data Analyst with practical experience in UI/UX design from academic projects. Proficient in HTML, CSS, JavaScript, Python, MS SQL, Power BI, and Excel, with strengths in building responsive websites and analyzing data to support business decisions.</p>
+          <div class="profile-rows" id="profile-rows"></div>
         </div>
+      </div>
+    </section>
 
-        <div class="project-card reveal"
-             data-title="Marvel Universe Explorer"
-             data-desc="An immersive Marvel-themed web application that lets users explore the entire Marvel cinematic and comics universe. Browse heroes, villains, story arcs, and timelines with dynamic filtering, character detail pages, and a stunning dark-red-and-gold UI inspired by the Avengers aesthetic."
-             data-stack="HTML · CSS · Vanilla JS · Marvel API · Chart.js"
-             data-status="Live"
-             data-url="https://github.com/krithish-14/marvel">
-            <div class="project-number">04</div>
-            <p class="project-name">Marvel Universe Explorer</p>
-            <p class="project-snippet">Immersive Marvel hero &amp; villain browser with cinematic UI.</p>
-            <button class="btn-western btn-sm view-btn">View</button>
+    <section class="section contact" id="contact">
+      <header class="section-head section-head--compact">
+        <span class="idx">/06</span>
+        <h2 class="section-title">Contact</h2>
+      </header>
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <h3 class="contact-title" id="contact-title">Let's work together.<br>Tell me what you're building.</h3>
+          <p class="lede" id="contact-support">I'm a developer, DevOps engineer and data analyst in Chennai. If you need a website, a product shipped, or help with cloud and data work, send a message or email me directly.</p>
+          <ul class="contact-meta">
+            <li>
+              <span>Email</span>
+              <a class="contact-email" id="contact-email" href="mailto:krithish1445@gmail.com">krithish1445@gmail.com</a>
+            </li>
+            <li>
+              <span>Based in</span>
+              <p>Chennai, India</p>
+            </li>
+            <li>
+              <span>Status</span>
+              <p>Open to collaborations</p>
+            </li>
+          </ul>
         </div>
-
-    </div>
-</section>
-
-<!-- ══════ PROJECT MODAL ══════ -->
-<div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-        <button class="modal-close" id="modal-close-btn" aria-label="Close">&times;</button>
-
-        <div class="modal-header">
-            <div class="modal-badge" id="modal-status">Live</div>
-            <h3 class="modal-title" id="modal-title">Project Title</h3>
-        </div>
-
-        <p class="modal-desc" id="modal-desc">Description goes here.</p>
-
-        <div class="modal-stack-wrap">
-            <span class="modal-stack-label">Tech Stack</span>
-            <div class="modal-stack" id="modal-stack"></div>
-        </div>
-
-        <div class="modal-actions">
-            <button class="btn-western btn-run" id="modal-run-btn">
-                &#9654;&nbsp; Run Application
-            </button>
-        </div>
-    </div>
-</div>
-
-<!-- ══════ CONTACT ══════ -->
-<section id="contact" class="section">
-    <h2 class="section-title reveal">Contact</h2>
-    <form class="contact-form" action="#" method="post">
-        <div class="form-field reveal">
-            <label for="contact-name">Name</label>
-            <input id="contact-name" name="from_name" type="text" placeholder="Your name" required>
-        </div>
-        <div class="form-field reveal">
-            <label for="contact-email">Mail ID</label>
-            <input id="contact-email" name="reply_to" type="email" placeholder="Your email" required>
-            <input id="contact-from-email" name="from_email" type="hidden">
-        </div>
-        <div class="form-field full reveal">
+        <form class="contact-form" id="contact-form">
+          <div class="form-head">
+            <p class="kicker">Write to me</p>
+            <h4>Send a message</h4>
+            <p>Name, email and a short note are enough. I'll reply to the address you share.</p>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="from_name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-email-input">Email</label>
+              <input id="contact-email-input" name="reply_to" type="email" autocomplete="email" required>
+              <input id="contact-from-email" name="from_email" type="hidden">
+            </div>
+          </div>
+          <div class="form-field">
             <label for="contact-desc">Message</label>
-            <textarea id="contact-desc" name="message" rows="5" placeholder="Write your message" required></textarea>
-        </div>
-        <button class="btn-western reveal" type="submit">Send</button>
-        <p class="form-status" aria-live="polite"></p>
-    </form>
-    
-    <div class="social-links reveal">
-        <a href="https://github.com/krithish-14" target="_blank" aria-label="GitHub" class="social-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/krithish-b-r-47bbb7336" target="_blank" aria-label="LinkedIn" class="social-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-        </a>
-        <a href="https://wa.me/7200499369" target="_blank" aria-label="WhatsApp" class="social-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-        </a>
+            <textarea id="contact-desc" name="message" rows="5" required></textarea>
+          </div>
+          <button class="cta-primary" type="submit">Send message</button>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-name">Krithish B. R.</p>
+        <p class="footer-role">Developer / DevOps Engineer / Data Analyst</p>
+        <p class="footer-place">Chennai, India</p>
+      </div>
+      <nav class="footer-col footer-quick" aria-label="Quick links">
+        <p class="footer-heading">Quick links</p>
+        <ul>
+          <li><a href="#intro">Intro</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col footer-connect">
+        <p class="footer-heading">Connect</p>
+        <div class="footer-links" id="footer-social"></div>
+      </div>
     </div>
+    <div class="footer-bar">
+      <p>Krithish B. R. · <span id="year"></span></p>
+      <button class="to-top" id="to-top" type="button">Back to top</button>
+    </div>
+  </footer>
 
-</section>
+  <div class="overlay" id="project-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" hidden>
+    <div class="overlay-card">
+      <button class="overlay-close" id="overlay-close" type="button">Close</button>
+      <p class="kicker" id="overlay-meta"></p>
+      <h3 id="overlay-title"></h3>
+      <p class="body-copy" id="overlay-desc"></p>
+      <div class="exp-tech" id="overlay-stack"></div>
+      <div class="project-links" id="overlay-links" style="margin-top:1.4rem"></div>
+    </div>
+  </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script src="portfolio.js"></script>
-
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="data/profile.js?v=ascii11"></script>
+  <script src="data/social.js"></script>
+  <script src="data/experience.js?v=exp2"></script>
+  <script src="data/projects.js?v=work11"></script>
+  <script src="data/skills.js"></script>
+  <script src="js/hero.js?v=liq2"></script>
+  <script src="js/liquid.js?v=liq6"></script>
+  <script src="js/app.js?v=aj5"></script>
+  <script src="js/ascii.js?v=ascii19"></script>
+  <script src="js/motion.js?v=aj5"></script>
 </body>
 </html>

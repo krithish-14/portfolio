@@ -1,0 +1,107 @@
+window.SITE = window.SITE || {};
+
+SITE.projects = [
+  {
+    id: "jod-events",
+    title: "JOD Events",
+    category: "Event platform",
+    year: "2026",
+    featured: true,
+    image: "assets/images/projects/jod-events.webp",
+    preview: "assets/images/projects/jod-home.webp",
+    description:
+      "Event booking and management platform for JOD Events — event pages, ticketing, registrations and production workflows across frontend, backend, databases, payment integration and cloud infrastructure.",
+    stack: ["HTML", "CSS", "JavaScript", "FastAPI", "PostgreSQL", "Docker"],
+    live: "https://jodevents.com/",
+    github: "https://github.com/krithish-14/Event_platform-booking",
+  },
+  {
+    id: "deepfake",
+    title: "Deepfake Detection",
+    category: "Machine learning",
+    year: "2025",
+    image: "assets/images/projects/deepfake.webp",
+    preview: "assets/images/projects/deepfake-home.webp",
+    description:
+      "A web application for detecting deepfake media using machine learning algorithms. Provides instant analysis and visual results.",
+    stack: ["HTML", "CSS", "JavaScript", "Python", "TensorFlow"],
+    live: "https://deeepfake.vercel.app/",
+    github: "https://github.com/krithish-14/Deeepfake",
+  },
+  {
+    id: "chatbot",
+    title: "Chatbot",
+    category: "AI / conversation",
+    year: "2025",
+    image: "assets/images/projects/chatbot.webp",
+    description:
+      "A conversational AI chatbot application built with modern web technologies. Features include natural language processing, real-time responses, and a clean user interface.",
+    stack: ["HTML", "CSS", "JavaScript", "Python", "Django", "TensorFlow", "PyTorch"],
+    live: "",
+    github: "https://github.com/krithish-14/Chatbot",
+  },
+  {
+    id: "event-rentals",
+    title: "Event Rentals",
+    category: "Catalog / rentals",
+    year: "2026",
+    image: "assets/images/projects/event-rentals.webp",
+    preview: "assets/images/projects/event-rentals-home.webp",
+    description:
+      "Luxury event-rental website for Impress Event Rentals, with collection pages for seating, tables, tents and lighting on a Django backend.",
+    stack: ["HTML", "CSS", "JavaScript", "Django", "PostgreSQL"],
+    live: "https://impress-event-rental.onrender.com",
+    embed: false,
+    github: "https://github.com/krithish-14/impress-Event-Rental",
+  },
+  {
+    id: "impress-seating",
+    title: "Impress Signature Seating",
+    category: "Brand website",
+    year: "2026",
+    image: "assets/images/projects/impress-seating.webp",
+    preview: "assets/images/projects/impress-home.webp",
+    description:
+      "Website for Impress Signature Seating — a Chennai collection of sofas, diwans and chairs for weddings, corporate events and celebrations.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    live: "https://signature-seating-mxi4.vercel.app/",
+    github: "https://github.com/krithish-14/Signature-Seating",
+  },
+  {
+    id: "amoga",
+    title: "Amoga Decor",
+    category: "Brand website",
+    year: "2026",
+    image: "assets/images/projects/amoga.webp",
+    preview: "assets/images/projects/amoga-home.webp",
+    description:
+      "Wedding and event décor website for Amoga Decor, covering themed setups, galleries and consultation requests.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    live: "https://amoga-decor.vercel.app",
+    github: "https://github.com/krithish-14/Amoga-Decor",
+  },
+  {
+    id: "gateway",
+    title: "Gateway",
+    category: "Full-stack platform",
+    year: "2026",
+    image: "assets/images/projects/gateway.webp",
+    description:
+      "A full-stack investor relations platform built with Django and Bootstrap. Features include investor onboarding, registry management, an AI-powered assistant, WhatsApp template broadcasting, patent & GST data verification, and a dark-mode-first responsive UI with global theme toggling.",
+    stack: ["Django", "Bootstrap", "MS SQL", "Docker", "WhatsApp Cloud API", "EmailJS"],
+    live: "",
+    github: "https://github.com/krithish-14/Gateway",
+  },
+  {
+    id: "marvel",
+    title: "Marvel",
+    category: "Web experiment",
+    year: "2025",
+    image: "assets/images/projects/marvel.webp",
+    description:
+      "An immersive Marvel-themed web application that lets users explore the Marvel cinematic and comics universe. Browse heroes, villains, story arcs and timelines with dynamic filtering and character detail pages.",
+    stack: ["HTML", "CSS", "JavaScript", "Marvel API", "Chart.js"],
+    live: "",
+    github: "https://github.com/krithish-14/marvel",
+  },
+];
