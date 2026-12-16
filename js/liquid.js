@@ -274,18 +274,84 @@
     if (visible) play();
   }
 
-  window.addEventListener("pointerdown", (e) => applyPointer(e), { passive: true });
-  window.addEventListener("pointermove", (e) => applyPointer(e), { passive: true });
+  function isMouseLike(e) {
+    return e.pointerType === "mouse" || e.pointerType === "pen";
+  }
+
+  function pickTouch(list, id) {
+    if (!list || !list.length) return null;
+    if (id == null) return list[0];
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].identifier === id) return list[i];
+    }
+    return null;
+  }
+
+  function pointFromTouchList(list, fallback, id) {
+    const t = pickTouch(list, id) || fallback;
+    if (!t) return null;
+    return { clientX: t.clientX, clientY: t.clientY, target: document.elementFromPoint(t.clientX, t.clientY), id: t.identifier };
+  }
+
+  let activeTouch = null;
+
+  function onTouchStart(e) {
+    const pt = pointFromTouchList(e.changedTouches, e.touches[0], activeTouch);
+    if (!pt) return;
+    if (activeTouch == null && !localPoint(pt).inside) return;
+    if (activeTouch == null) activeTouch = pt.id;
+    else if (pt.id !== activeTouch) return;
+    applyPointer(pt);
+  }
+
+  function onTouchMove(e) {
+    if (activeTouch == null) return;
+    const pt = pointFromTouchList(e.touches, e.changedTouches && e.changedTouches[0], activeTouch);
+    if (!pt) return;
+    applyPointer(pt);
+    if (e.cancelable) e.preventDefault();
+  }
+
+  function onTouchEnd(e) {
+    if (activeTouch == null) return;
+    if (pickTouch(e.touches, activeTouch)) return;
+    activeTouch = null;
+    releasePointer();
+  }
+
+  window.addEventListener("touchstart", onTouchStart, { passive: true, capture: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: false, capture: true });
+  window.addEventListener("touchend", onTouchEnd, { passive: true, capture: true });
+  window.addEventListener("touchcancel", onTouchEnd, { passive: true, capture: true });
+
   window.addEventListener(
-    "pointerup",
+    "pointerdown",
     (e) => {
-      if (e.pointerType === "mouse") applyPointer(e);
-      else releasePointer();
+      if (!isMouseLike(e)) return;
+      applyPointer(e);
     },
     { passive: true }
   );
-  window.addEventListener("pointercancel", releasePointer, { passive: true });
-  window.addEventListener("pointerleave", releasePointer);
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      if (!isMouseLike(e)) return;
+      applyPointer(e);
+    },
+    { passive: true }
+  );
+  window.addEventListener(
+    "pointerup",
+    (e) => {
+      if (!isMouseLike(e)) return;
+      applyPointer(e);
+    },
+    { passive: true }
+  );
+  window.addEventListener("pointerleave", (e) => {
+    if (!isMouseLike(e)) return;
+    releasePointer();
+  });
 
   const io = new IntersectionObserver(
     (entries) => {

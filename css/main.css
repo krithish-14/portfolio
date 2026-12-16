@@ -508,6 +508,7 @@ body.nav-open .menu-overlay {
 @media (hover: none) {
   .hero.has-liquid {
     cursor: auto;
+    touch-action: none;
   }
 }
 
