@@ -41,7 +41,8 @@
     const off = document.createElement("canvas");
     off.width = cols;
     off.height = rows;
-    const octx = off.getContext("2d", { willReadFrequently: true });
+    const octx = off.getContext("2d", { willReadFrequently: true }) || off.getContext("2d");
+    if (!octx) return new Float32Array(cols * rows);
     octx.imageSmoothingEnabled = true;
     octx.fillStyle = "#f3f1ee";
     octx.fillRect(0, 0, cols, rows);
@@ -133,14 +134,16 @@
     const canvas = root.querySelector("canvas");
     if (!canvas || !src) return null;
 
+    const isIOS =
+      /iP(hone|od|ad)/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isTouch = window.matchMedia("(pointer: coarse)").matches || isIOS;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function hoverOk() {
-      return !reduced;
-    }
 
-    const ctx = canvas.getContext("2d", { alpha: false });
+    const ctx = canvas.getContext("2d", { alpha: false, willReadFrequently: true }) || canvas.getContext("2d");
     const layer = document.createElement("canvas");
-    const lctx = layer.getContext("2d", { alpha: false });
+    const lctx = layer.getContext("2d", { alpha: false, willReadFrequently: true }) || layer.getContext("2d");
+    if (!ctx || !lctx) return null;
 
     const state = {
       img: null,
@@ -169,8 +172,8 @@
       const rect = root.getBoundingClientRect();
       const w = Math.max(1, Math.round(rect.width));
       const h = Math.max(1, Math.round(rect.height));
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-      const cell = w < 420 ? 6.4 : w < 720 ? 7 : 7.4;
+      const dpr = Math.min(window.devicePixelRatio || 1, isTouch ? 1.25 : 1.75);
+      const cell = w < 420 ? (isIOS ? 7.2 : 6.4) : w < 720 ? 7 : 7.4;
       const cellW = cell;
       const cellH = cell * 1.14;
       const cols = Math.max(48, Math.floor(w / cellW));
@@ -244,7 +247,6 @@
     }
 
     function burstScatter() {
-      if (!hoverOk()) return;
       if (!state.particles || state.reveal < 1) {
         state.pendingScatter = true;
         return;
@@ -367,6 +369,7 @@
     function rebuild() {
       if (!state.img) return;
       const m = metrics();
+      if (m.w < 32 || m.h < 32) return;
       state.w = m.w;
       state.h = m.h;
       state.dpr = m.dpr;
@@ -415,16 +418,29 @@
     });
     ro.observe(root);
 
+    function eventClient(e) {
+      const t = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
+      if (t) return { x: t.clientX, y: t.clientY };
+      if (typeof e.clientX === "number") return { x: e.clientX, y: e.clientY };
+      return null;
+    }
+
     let lastBurst = 0;
     function triggerBurst(e) {
-      if (!hoverOk()) return;
+      const pt = eventClient(e);
+      if (!pt) return;
       const now = performance.now();
       if (now - lastBurst < 420) return;
       lastBurst = now;
+      state.inView = true;
       const box = canvas.getBoundingClientRect();
-      state.pointer.x = e.clientX - box.left;
-      state.pointer.y = e.clientY - box.top;
+      state.pointer.x = pt.x - box.left;
+      state.pointer.y = pt.y - box.top;
       state.pointer.active = true;
+      if (state.img && (state.reveal < 1 || !state.particles)) {
+        state.reveal = 1;
+        rebuild();
+      }
       burstScatter();
       if (state.scattering && state.particles) {
         for (let i = 0; i < 8; i++) stepParticles();
@@ -433,8 +449,14 @@
       kick();
     }
 
-    root.addEventListener("pointerenter", triggerBurst);
+    root.style.cursor = "pointer";
+    root.addEventListener("pointerenter", (e) => {
+      if (isTouch) return;
+      triggerBurst(e);
+    });
     root.addEventListener("pointerdown", triggerBurst);
+    root.addEventListener("touchstart", triggerBurst, { passive: true });
+    root.addEventListener("click", triggerBurst);
     root.addEventListener("pointerleave", () => {
       state.pointer.active = false;
       kick();
@@ -443,10 +465,11 @@
       state.pointer.active = false;
     });
     root.addEventListener("pointermove", (e) => {
-      if (!hoverOk()) return;
+      const pt = eventClient(e);
+      if (!pt) return;
       const box = canvas.getBoundingClientRect();
-      state.pointer.x = e.clientX - box.left;
-      state.pointer.y = e.clientY - box.top;
+      state.pointer.x = pt.x - box.left;
+      state.pointer.y = pt.y - box.top;
       state.pointer.active = true;
     });
 

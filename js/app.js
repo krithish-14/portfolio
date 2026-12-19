@@ -6,9 +6,13 @@
   const skills = site.skills || [];
   const social = site.social || [];
 
-  const isTouch = window.matchMedia("(pointer: coarse)").matches;
+  const isIOS =
+    /iP(hone|od|ad)/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isTouch = window.matchMedia("(pointer: coarse)").matches || isIOS;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let hidePeek = () => {};
+  if (isIOS) document.documentElement.classList.add("is-ios");
   if (!isTouch) document.body.classList.add("is-desktop");
 
   const yearEl = document.getElementById("year");
