@@ -8,6 +8,7 @@
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const isTouch = window.matchMedia("(pointer: coarse)").matches || isIOS;
   if (isIOS) document.documentElement.classList.add("is-ios");
+  if (isTouch) document.documentElement.classList.add("is-touch");
 
   const COUNT = 6;
   const balls = Array.from({ length: COUNT }, () => ({ x: 0, y: 0, r: 0 }));
@@ -43,7 +44,7 @@
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
-      preserveDrawingBuffer: isIOS,
+      preserveDrawingBuffer: isTouch,
       powerPreference: isIOS ? "default" : "low-power",
       failIfMajorPerformanceCaveat: false,
     };
@@ -150,7 +151,7 @@
     return Boolean(ctx2d);
   }
 
-  const use2D = isIOS || !initGL();
+  const use2D = isTouch || !initGL();
   if (use2D && !init2D()) {
     canvas.remove();
     return;
@@ -350,14 +351,17 @@
   let activeTouch = null;
   let activePointer = null;
 
+  function isFinePointer(e) {
+    return e.pointerType === "mouse" || e.pointerType === "pen";
+  }
+
   function onTouchStart(e) {
     const pt = pointFromTouchList(e.changedTouches, e.touches[0], activeTouch);
     if (!pt) return;
-    if (activeTouch == null && (!localPoint(pt).inside || fromInteractive(e.target))) return;
+    if (activeTouch == null && !localPoint(pt).inside) return;
     if (activeTouch == null) activeTouch = pt.id;
     else if (pt.id !== activeTouch) return;
     applyPointer(pt);
-    if (e.cancelable) e.preventDefault();
   }
 
   function onTouchMove(e) {
@@ -365,61 +369,62 @@
     const pt = pointFromTouchList(e.touches, e.changedTouches && e.changedTouches[0], activeTouch);
     if (!pt) return;
     applyPointer(pt);
-    if (e.cancelable) e.preventDefault();
   }
 
   function onTouchEnd(e) {
     if (activeTouch == null) return;
     if (pickTouch(e.touches, activeTouch)) return;
     activeTouch = null;
+    if (activePointer != null) return;
     releasePointer();
   }
 
   function onPointerDown(e) {
-    if (fromInteractive(e.target)) return;
+    if (isFinePointer(e)) {
+      applyPointer(e);
+      return;
+    }
     if (!localPoint(e).inside) return;
     activePointer = e.pointerId;
     applyPointer(e);
-    try {
-      hero.setPointerCapture(e.pointerId);
-    } catch (_) {}
   }
 
   function onPointerMove(e) {
-    if (activePointer != null && e.pointerId !== activePointer) return;
-    if (activePointer == null && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+    if (isFinePointer(e)) {
+      applyPointer(e);
+      return;
+    }
+    if (activeTouch == null && activePointer !== e.pointerId) return;
     applyPointer(e);
   }
 
   function onPointerUp(e) {
-    if (activePointer != null && e.pointerId !== activePointer) return;
-    activePointer = null;
-    if (e.pointerType === "mouse" || e.pointerType === "pen") {
+    if (isFinePointer(e)) {
       applyPointer(e);
       return;
     }
+    if (activePointer === e.pointerId) activePointer = null;
     if (activeTouch != null) return;
     releasePointer();
   }
 
-  const touchOpts = { passive: false, capture: true };
-  hero.addEventListener("touchstart", onTouchStart, touchOpts);
-  hero.addEventListener("touchmove", onTouchMove, touchOpts);
-  hero.addEventListener("touchend", onTouchEnd, { passive: true, capture: true });
-  hero.addEventListener("touchcancel", onTouchEnd, { passive: true, capture: true });
-
-  hero.addEventListener("pointerdown", onPointerDown, { passive: true });
-  hero.addEventListener("pointermove", onPointerMove, { passive: true });
-  hero.addEventListener("pointerup", onPointerUp, { passive: true });
-  hero.addEventListener("pointercancel", (e) => {
-    if (activePointer != null && e.pointerId !== activePointer) return;
-    activePointer = null;
-    if (activeTouch != null) return;
-    releasePointer();
+  const pass = { passive: true, capture: true };
+  window.addEventListener("touchstart", onTouchStart, pass);
+  window.addEventListener("touchmove", onTouchMove, pass);
+  window.addEventListener("touchend", onTouchEnd, pass);
+  window.addEventListener("touchcancel", onTouchEnd, pass);
+  window.addEventListener("pointerdown", onPointerDown, { passive: true });
+  window.addEventListener("pointermove", onPointerMove, { passive: true });
+  window.addEventListener("pointerup", onPointerUp, { passive: true });
+  window.addEventListener("pointercancel", (e) => {
+    if (isFinePointer(e)) {
+      releasePointer();
+      return;
+    }
+    if (activePointer === e.pointerId) activePointer = null;
   });
-  hero.addEventListener("pointerleave", (e) => {
-    if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-    activePointer = null;
+  window.addEventListener("pointerleave", (e) => {
+    if (!isFinePointer(e)) return;
     releasePointer();
   });
 
@@ -466,7 +471,6 @@
   });
 
   hero.classList.add("has-liquid");
-  if (isTouch) hero.style.touchAction = "none";
   requestAnimationFrame(() => {
     resize();
     paint();

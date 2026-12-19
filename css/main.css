@@ -512,19 +512,21 @@ body.nav-open .menu-overlay {
 
 .hero.has-liquid {
   cursor: none;
-  -webkit-user-select: none;
-  user-select: none;
 }
 
 @media (hover: none) {
   .hero.has-liquid {
     cursor: auto;
-    touch-action: none;
-    -webkit-touch-callout: none;
+    touch-action: pan-y;
+  }
+
+  .hero {
+    isolation: auto;
   }
 }
 
-html.is-ios .hero {
+html.is-ios .hero,
+html.is-touch .hero {
   isolation: auto;
 }
 
